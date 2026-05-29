@@ -67,7 +67,7 @@ def compute_rref_and_rank(df):
         if abs(matrix[max_row, col]) < epsilon:
             continue
             
-        if max_row != pivot_row:
+        if abs(matrix[pivot_row, col]) < epsilon and max_row != pivot_row:
             matrix[[pivot_row, max_row]] = matrix[[max_row, pivot_row]]
             steps.append({"operation": f"R{pivot_row + 1} ↔ R{max_row + 1}", "matrix": matrix.copy(), "type": "swap"})
             
